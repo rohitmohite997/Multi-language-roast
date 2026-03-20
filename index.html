@@ -1,0 +1,584 @@
+
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Roast My Class 😈</title>
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --fg: #f5f5f5;
+      --primary: #ff3b3b;
+      --secondary: #ffd86b;
+      --btn-bg: #ff3b3b;
+      --btn-fg: #fff;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+    }
+
+    body.light {
+      --bg: #f9fafc;
+      --fg: #1b1d23;
+      --primary: #b02a2a;
+      --secondary: #555;
+      --btn-bg: #b02a2a;
+      --btn-fg: #fff;
+      --card-bg: rgba(0, 0, 0, 0.04);
+      --border: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      margin: 0;
+      overflow: hidden;
+      animation: backgroundPulse 12s linear infinite;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 59, 59, 0.35), transparent 38%),
+        radial-gradient(circle at 80% 30%, rgba(255, 208, 107, 0.25), transparent 30%),
+        radial-gradient(circle at 40% 80%, rgba(111, 111, 255, 0.25), transparent 35%);
+      background-blend-mode: screen;
+    }
+
+    @keyframes backgroundPulse {
+      0% { background-position: 0% 0%, 100% 0%, 0% 100%; }
+      50% { background-position: 100% 20%, 0% 100%, 100% 0%; }
+      100% { background-position: 0% 0%, 100% 0%, 0% 100%; }
+    }
+
+    .container {
+      width: min(100%, 720px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 1px;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    select,
+    input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--fg);
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: rgba(255, 59, 59, 0.8);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: transform 120ms ease, opacity 120ms ease;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--primary), #ff5a5a);
+    }
+
+    button:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #output {
+      margin-top: 8px;
+      font-size: 1.15rem;
+      color: var(--secondary);
+      min-height: 58px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 18px;
+      }
+
+      .buttons {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <header>
+    <h1>🔥 Roast My Class 🔥</h1>
+    <p>(Just for fun 😄)</p>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <select id="langSelect" aria-label="Language">
+        <option value="hindi">हिन्दी</option>
+        <option value="english">English</option>
+      </select>
+      <input type="text" id="name" placeholder="Enter name">
+    </div>
+
+    <div class="buttons">
+      <button class="primary" onclick="roast()" id="roastBtn">Roast</button>
+      <button onclick="nextRoast()" id="nextBtn">Next roast</button>
+      <button id="copyBtn" onclick="copyRoast()" disabled>Copy</button>
+      <button id="shareBtn" onclick="shareRoast()" disabled>Share</button>
+      <button id="voiceBtn" onclick="speakRoast()" disabled>Voice</button>
+      <button onclick="resetApp()" id="resetBtn">Reset</button>
+      <button id="themeBtn" onclick="toggleTheme()">Light</button>
+    </div>
+
+    <div id="output"></div>
+  </div>
+
+  <div id="historyContainer" class="card">
+    <h2>Roast history</h2>
+    <ul id="historyList"></ul>
+  </div>
+
+</div>
+
+<script>
+
+const roastsByLang = {
+  hindi: [
+    "{name} class me aata hai bas attendance ke liye 💀",
+    "{name} ka dimaag abhi bhi loading screen pe atka hai 🤡",
+    "{name} ka focus WiFi signal se bhi weak hai 📶",
+    "{name} group project me bas naam ke liye hota hai 😂",
+    "{name} ka brain exam ke time hang ho jata hai 💀",
+    "{name} padhaai se zyada excuses me expert hai 🤡",
+    "{name} ka notebook itna clean hai jaise naya ho 😭",
+    "{name} ka confidence aur marks kabhi match nahi karte 💀",
+    "{name} class me silent mode pe rehta hai 📵",
+    "{name} ka future uske notes ki tarah blank hai 🤡",
+
+    "{name} assignment tab karta hai jab teacher already gussa ho 💀",
+    "{name} ka dimaag buffering me rehta hai 🔄",
+    "{name} ka answer sunke Google bhi confuse ho jaye 🤡",
+    "{name} ka logic sirf usko hi samajh aata hai 😂",
+    "{name} class ka permanent backbencher hai 💀",
+    "{name} ka brain airplane mode pe rehta hai ✈️",
+    "{name} padhaai ko ignore karne me topper hai 🤡",
+    "{name} ka focus 2 second se zyada tikta hi nahi 😭",
+    "{name} har baar bolta hai ‘kal se pakka’ 😂",
+    "{name} ka homework hamesha ‘almost done’ hota hai 💀",
+
+    "{name} ka dimaag exam hall me chhutti pe chala jata hai 🤡",
+    "{name} class me aata hai par samajh kuch nahi aata 😂",
+    "{name} ka brain outdated software pe chal raha hai 💀",
+    "{name} ka attention span reel se bhi chhota hai 🤡",
+    "{name} ka answer sunke teacher bhi rethink karte hain 😂",
+    "{name} ka dimaag restart karne ki zarurat hai 💀",
+    "{name} class ka ‘loading… please wait’ banda hai 🤡",
+    "{name} ka performance hamesha ‘try again later’ hota hai 😂",
+    "{name} ka brain slow internet pe chal raha hai 💀",
+    "{name} ka focus permanently lost hai 🤡",
+
+    "{name} ka dimaag Google search bhi fail kar de 😂",
+    "{name} ka logic science ke against hai 💀",
+    "{name} class me sirf body aati hai, brain nahi 🤡",
+    "{name} ka concentration 0% pe atka hai 😂",
+    "{name} ka dimaag hang ho ke restart bhi nahi hota 💀",
+    "{name} ka answer sunke silence hi best option lagta hai 🤡",
+    "{name} ka brain low battery pe chal raha hai 🔋",
+    "{name} ka focus kabhi stable nahi hota 😂",
+    "{name} ka dimaag exam ke time invisible ho jata hai 💀",
+    "{name} ka performance hamesha ‘loading’ rehta hai 🤡",
+
+    "{name} ka brain background me hi run karta hai 😂",
+    "{name} ka dimaag upgrade ki zarurat me hai 💀",
+    "{name} ka answer sunke teacher ka patience test hota hai 🤡",
+    "{name} ka focus permanent vacation pe hai 😂",
+    "{name} ka brain slow motion me chalta hai 💀",
+    "{name} ka output hamesha unexpected hota hai 🤡",
+    "{name} ka dimaag lagta hai trial version pe hai 😂",
+    "{name} ka concentration error 404 hai 💀",
+    "{name} itna likhta hai, notebook bhi confuse ho jati hai 😂",
+    "{name} acche hai, bas thoda der se batate hai 😅"
+  ],
+  english: [
+    "{name} shows up just to mark attendance 💀",
+    "{name}'s brain is still on the loading screen 🤡",
+    "{name}'s focus is weaker than the WiFi signal 📶",
+    "{name} is in the group project for the name only 😂",
+    "{name} brain hangs during exams 💀",
+    "{name} is more expert in making excuses than studying 🤡",
+    "{name}'s notebook is too clean to be real 😭",
+    "{name}'s confidence never matches the marks 💀",
+    "{name} stays on silent mode in class 📵",
+    "{name}'s future is as blank as their notes 🤡",
+
+    "{name} starts homework when the teacher is already angry 💀",
+    "{name}'s brain is stuck in buffering mode 🔄",
+    "{name}'s answer even confuses Google 🤡",
+    "{name}'s logic only makes sense to {name} 😂",
+    "{name} is the permanent backbencher 💀",
+    "{name}'s brain stays in airplane mode ✈️",
+    "{name} is a topper at ignoring studies 🤡",
+    "{name}'s focus lasts less than 2 seconds 😭",
+    "{name} always says 'I'll do it tomorrow' 😂",
+    "{name}'s homework is always 'almost done' 💀",
+
+    "{name}'s brain goes on vacation in the exam hall 🤡",
+    "{name} attends class but nothing registers 😂",
+    "{name}'s brain runs outdated software 💀",
+    "{name}'s attention span is smaller than a reel 🤡",
+    "{name}'s answers make the teacher rethink 😂",
+    "{name}'s brain needs a restart 💀",
+    "{name} is the guy who says 'loading... please wait' 🤡",
+    "{name}'s performance is always 'try again later' 😂",
+    "{name}'s brain runs on slow internet 💀",
+    "{name}'s focus is permanently lost 🤡",
+
+    "{name}'s brain even confuses Google 😂",
+    "{name}'s logic breaks science 💀",
+    "{name} is in class but the brain isn't 🤡",
+    "{name}'s concentration is stuck at 0% 😂",
+    "{name}'s brain hangs and never restarts 💀",
+    "{name}'s answer makes silence feel better 🤡",
+    "{name}'s brain is running on low battery 🔋",
+    "{name}'s focus is never stable 😂",
+    "{name}'s brain becomes invisible during exams 💀",
+    "{name}'s performance stays in 'loading' mode 🤡",
+
+    "{name}'s brain runs in the background 😂",
+    "{name} needs a brain upgrade 💀",
+    "{name}'s answer tests the teacher's patience 🤡",
+    "{name}'s focus is on permanent vacation 😂",
+    "{name}'s brain moves in slow motion 💀",
+    "{name}'s output is always unexpected 🤡",
+    "{name}'s brain feels like a trial version 😂",
+    "{name}'s concentration is error 404 💀",
+    "{name} writes so much, the notebook gets confused 😂",
+    "{name} is good, just takes a while to show it 😅"
+  ],
+  spanish: [
+    "{name} viene a clase solo por la asistencia 💀",
+    "{name} todavía tiene el cerebro en la pantalla de carga 🤡",
+    "{name} tiene menos foco que la señal WiFi 📶",
+    "{name} está en el trabajo en grupo solo por el nombre 😂",
+    "{name} se congela en los exámenes 💀",
+    "{name} es más experto en excusas que en estudiar 🤡",
+    "{name} tiene los apuntes demasiado limpios para ser reales 😭",
+    "{name} confía más de lo que rinde 💀",
+    "{name} está en modo silencio en clase 📵",
+    "{name} tiene el futuro tan en blanco como sus apuntes 🤡",
+
+    "{name} hace la tarea cuando el profe ya está enfadado 💀",
+    "{name} se queda en buffering mental 🔄",
+    "{name} confunde hasta a Google con sus respuestas 🤡",
+    "{name} solo entiende su propia lógica 😂",
+    "{name} es el eterno del fondo 💀",
+    "{name} tiene el cerebro en modo avión ✈️",
+    "{name} es un maestro en ignorar el estudio 🤡",
+    "{name} se distrae en 2 segundos 😭",
+    "{name} siempre dice 'mañana lo hago' 😂",
+    "{name} siempre está 'casi listo' 💀",
+
+    "{name} se va de vacaciones en el examen 🤡",
+    "{name} asiste a clase pero no entiende nada 😂",
+    "{name} está con software antiguo 💀",
+    "{name} tiene menos atención que un reel 🤡",
+    "{name} deja al profe con dudas 😂",
+    "{name} necesita reiniciar el cerebro 💀",
+    "{name} es el que dice 'cargando... por favor espere' 🤡",
+    "{name} siempre está en 'intenta más tarde' 😂",
+    "{name} va con internet lento 💀",
+    "{name} perdió el foco para siempre 🤡",
+
+    "{name} confunde hasta a Google 😂",
+    "{name} rompe las leyes de la lógica 💀",
+    "{name} viene a clase en cuerpo, no en mente 🤡",
+    "{name} no pasa del 0% de concentración 😂",
+    "{name} se cuelga y no reinicia 💀",
+    "{name} hace que el silencio sea mejor 🤡",
+    "{name} vive con batería baja 🔋",
+    "{name} no puede mantener la concentración 😂",
+    "{name} desaparece en los exámenes 💀",
+    "{name} siempre está en modo 'cargando' 🤡",
+
+    "{name} lleva el cerebro en segundo plano 😂",
+    "{name} necesita una actualización mental 💀",
+    "{name} pone a prueba la paciencia del profe 🤡",
+    "{name} tiene foco en vacaciones permanentes 😂",
+    "{name} va a cámara lenta 💀",
+    "{name} su salida siempre sorprende 🤡",
+    "{name} parece versión de prueba 😂",
+    "{name} concentración error 404 💀",
+    "{name} escribe tanto que confunde al cuaderno 😂",
+    "{name} es bueno, solo tarda un poco en demostrarlo 😅"
+  ]
+};
+
+const uiText = {
+  hindi: {
+    placeholder: "Naam tho daal",
+    roast: "Roast",
+    next: "Agla dekoge?",
+    copy: "Copy",
+    light: "Light",
+    dark: "Dark",
+    history: "Roast history",
+    empty: "Naam toh daal 😑"
+  },
+  english: {
+    placeholder: "Enter please",
+    roast: "Roast",
+    next: "Next roast",
+    copy: "Copy",
+    light: "Light",
+    dark: "Dark",
+    history: "Roast history",
+    empty: "Please type a name 😑"
+  },
+  spanish: {
+    placeholder: "Ingresa un nombre",
+    roast: "Roast",
+    next: "Siguiente roast",
+    copy: "Copiar",
+    light: "Claro",
+    dark: "Oscuro",
+    history: "Historial",
+    empty: "Escribe un nombre 😑"
+  }
+};
+
+const roastHistory = [];
+
+function addHistory(entry) {
+  roastHistory.unshift(entry);
+  if (roastHistory.length > 50) roastHistory.pop();
+  updateHistoryUi();
+}
+
+function updateHistoryUi() {
+  const list = document.getElementById("historyList");
+  list.innerHTML = "";
+  roastHistory.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+
+function generateRoast() {
+  const lang = document.getElementById("langSelect").value;
+  const texts = uiText[lang] || uiText.english;
+  const name = document.getElementById("name").value.trim();
+  const outputElm = document.getElementById("output");
+
+  if (name === "") {
+    outputElm.innerText = texts.empty;
+    return;
+  }
+
+  const list = roastsByLang[lang] || roastsByLang.english;
+  const randomRoast = list[Math.floor(Math.random() * list.length)];
+  const finalRoast = randomRoast.replaceAll("{name}", name);
+
+  outputElm.innerText = finalRoast;
+  document.getElementById("copyBtn").disabled = false;
+  addHistory(finalRoast);
+}
+
+function roast() {
+  generateRoast();
+}
+
+function nextRoast() {
+  generateRoast();
+}
+
+function copyRoast() {
+  const output = document.getElementById("output").innerText;
+  if (!output) return;
+
+  navigator.clipboard.writeText(output).then(() => {
+    const btn = document.getElementById("copyBtn");
+    const original = btn.innerText;
+    btn.innerText = "Copied!";
+    setTimeout(() => (btn.innerText = original), 1200);
+  });
+}
+
+function updateUiText() {
+  const lang = document.getElementById("langSelect").value;
+  const text = uiText[lang] || uiText.english;
+
+  document.getElementById("name").placeholder = text.placeholder;
+  document.getElementById("roastBtn").innerText = text.roast;
+  document.getElementById("nextBtn").innerText = text.next;
+  document.getElementById("copyBtn").innerText = text.copy;
+  document.getElementById("themeBtn").innerText =
+    document.body.classList.contains("light") ? text.dark : text.light;
+  document.querySelector("#historyContainer h2").innerText = text.history;
+}
+
+function speakRoast() {
+  const output = document.getElementById("output").innerText.trim();
+  if (!output) return;
+
+  if (!window.speechSynthesis) {
+    alert("Voice not supported in this browser.");
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(output);
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+function shareRoast() {
+  const output = document.getElementById("output").innerText;
+  if (!output) return;
+
+  if (navigator.share) {
+    navigator.share({ title: "Roast My Class", text: output, url: window.location.href }).catch(() => {
+      alert("Share canceled or failed.");
+    });
+  } else {
+    navigator.clipboard.writeText(output).then(() => {
+      alert("Share not supported; roast copied to clipboard.");
+    }).catch(() => {
+      alert("Share and clipboard not available.");
+    });
+  }
+}
+
+function updateThemeButton() {
+  const lang = document.getElementById("langSelect").value;
+  const text = uiText[lang] || uiText.english;
+  const btn = document.getElementById("themeBtn");
+  btn.innerText = document.body.classList.contains("light") ? text.dark : text.light;
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "roastTheme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+  updateThemeButton();
+}
+
+function updateLanguage() {
+  const lang = document.getElementById("langSelect").value;
+  localStorage.setItem("roastLang", lang);
+  updateUiText();
+}
+
+function resetApp() {
+  document.getElementById("name").value = "";
+  document.getElementById("output").innerText = "";
+  document.getElementById("copyBtn").disabled = true;
+
+  const shareBtn = document.getElementById("shareBtn");
+  if (shareBtn) shareBtn.disabled = true;
+
+  const voiceBtn = document.getElementById("voiceBtn");
+  if (voiceBtn) voiceBtn.disabled = true;
+
+  roastHistory.length = 0;
+  updateHistoryUi();
+
+  console.log("resetApp executed: form cleared, history cleared, controls disabled");
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("roastTheme") || "dark";
+  if (saved === "light") document.body.classList.add("light");
+  updateThemeButton();
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem("roastLang") || "hindi";
+  const select = document.getElementById("langSelect");
+  select.value = saved;
+  updateUiText();
+}
+
+// Allow pressing Enter in the input to generate a roast
+document.getElementById("name").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") roast();
+});
+
+// Update UI when the language changes
+document.getElementById("langSelect").addEventListener("change", updateLanguage);
+
+initTheme();
+initLanguage();
+
+</script>
+
+</body>
+</html>
